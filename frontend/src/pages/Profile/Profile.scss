@@ -1,0 +1,470 @@
+.wrap-profile {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profile-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f0f2f5;
+    min-height: 100vh;
+
+    .cover-photo {
+        position: relative;
+        width: 100%;
+        height: 460px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 0 0 8px 8px;
+
+        .cover-image {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            opacity: 0.9;
+        }
+
+        // Overlay gradient
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        .profile-header {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 2;
+
+            .profile-avatar {
+                border: 4px solid #fff;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+                background: #fff;
+                transition: all 0.3s ease;
+                cursor: pointer;
+
+                &:hover {
+                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+                }
+            }
+
+            .profile-actions {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                padding-bottom: 8px;
+
+                button {
+                    border-radius: 6px;
+                    font-weight: 600;
+                    font-size: 15px;
+                    height: 36px;
+                    padding: 0 16px;
+                    box-shadow: none;
+                    border: none;
+                    transition: all 0.2s ease;
+
+                    &:first-child {
+                        background: #1877f2;
+                        color: white;
+
+                        &:hover {
+                            background: #166fe5;
+                        }
+
+                        .anticon {
+                            font-size: 16px;
+                        }
+                    }
+
+                    &:last-child {
+                        background: #e4e6eb;
+                        color: #050505;
+
+                        &:hover {
+                            background: #d8dadf;
+                        }
+
+                        .anticon {
+                            font-size: 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .profile-info {
+        text-align: center;
+        padding: 24px 0;
+        margin: 0;
+        background: white;
+        border-bottom: 1px solid #e4e6eb;
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #050505;
+            margin-bottom: 8px;
+        }
+
+        .ant-typography {
+            font-size: 15px;
+            color: #65676b;
+            margin-bottom: 16px;
+        }
+
+        .profile-stats {
+            margin-top: 16px;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: none;
+            border-top: 1px solid #e4e6eb;
+            padding-top: 16px;
+
+            .stat-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+
+                .ant-typography {
+                    margin: 0;
+
+                    &:first-child {
+                        color: #050505;
+                        font-size: 20px;
+                        font-weight: 600;
+                    }
+
+                    &:last-child {
+                        font-size: 12px;
+                        color: #65676b;
+                        text-transform: capitalize;
+                        letter-spacing: 0;
+                        font-weight: 400;
+                    }
+                }
+            }
+
+            .ant-divider {
+                background: #e4e6eb;
+            }
+        }
+    }
+
+    .profile-content {
+        padding: 20px 16px;
+        background: transparent;
+        border-radius: 0;
+        margin: 0;
+        box-shadow: none;
+
+        .ant-tabs {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .ant-tabs-nav {
+            margin-bottom: 0;
+            padding: 0 16px;
+
+            .ant-tabs-tab {
+                font-weight: 600;
+                font-size: 15px;
+                color: #65676b;
+                padding: 16px 0;
+                margin: 0 16px;
+                
+                &.ant-tabs-tab-active {
+                    .ant-tabs-tab-btn {
+                        color: #1877f2;
+                    }
+                }
+
+                &:hover {
+                    color: #1877f2;
+                }
+            }
+
+            .ant-tabs-ink-bar {
+                background: #1877f2;
+                height: 3px;
+            }
+        }
+
+        .ant-tabs-content-holder {
+            padding: 20px 16px;
+        }
+
+        .post-card {
+            margin-bottom: 24px;
+            border-radius: 16px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+
+            &:hover {
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+                transform: translateY(-2px);
+            }
+
+            .post-header {
+                display: flex;
+                margin-bottom: 16px;
+            }
+
+            .post-content {
+                margin: 16px 0;
+                font-size: 15px;
+                line-height: 1.6;
+                color: #333;
+            }
+
+            .post-image {
+                width: 100%;
+                max-height: 600px;
+                object-fit: cover;
+                border-radius: 12px;
+            }
+
+            .post-actions {
+                margin-top: 16px;
+                display: flex;
+                gap: 8px;
+                border-top: 1px solid #f0f0f0;
+                padding-top: 12px;
+
+                button {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    border-radius: 8px;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        background: #f0f4ff;
+                        color: #667eea;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.profile-header {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: center;
+}
+
+.profile-avatar {
+    img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f0f0f0;
+    }
+}
+
+.profile-info {
+    h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2rem;
+        color: #333;
+    }
+
+    .profile-title {
+        font-size: 1.2rem;
+        color: #666;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .profile-location {
+        color: #888;
+        margin: 0;
+    }
+}
+
+.profile-content {
+    .profile-section {
+        margin-bottom: 2rem;
+
+        h2 {
+            color: #444;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    
+    li {
+        margin-bottom: 0.5rem;
+        color: #666;
+    }
+}
+
+// Modal styling
+.ant-modal {
+    .ant-modal-content {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .ant-modal-header {
+        border-bottom: 2px solid #f0f0f0;
+        padding: 20px 24px;
+    }
+
+    .ant-modal-body {
+        padding: 24px;
+
+        .ant-form-item {
+            margin-bottom: 20px;
+
+            .ant-form-item-label > label {
+                font-weight: 600;
+                color: #333;
+            }
+
+            .ant-input,
+            .ant-input-textarea {
+                border-radius: 8px;
+                border: 2px solid #f0f0f0;
+                transition: all 0.3s ease;
+
+                &:hover,
+                &:focus {
+                    border-color: #667eea;
+                    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+                }
+            }
+
+            .ant-btn {
+                border-radius: 8px;
+                transition: all 0.3s ease;
+
+                &:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                }
+            }
+        }
+
+        .ant-image {
+            margin-top: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #f0f0f0;
+        }
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .profile-container {
+        max-width: 100% !important;
+
+        .cover-photo {
+            height: 340px;
+            border-radius: 0;
+
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                bottom: 16px;
+                padding: 0 16px;
+
+                .profile-avatar {
+                    width: 140px !important;
+                    height: 140px !important;
+                }
+
+                .profile-actions {
+                    margin-top: 12px;
+                    width: 100%;
+                    justify-content: center;
+                    padding-bottom: 0;
+
+                    button {
+                        font-size: 14px;
+                        padding: 0 12px;
+                        height: 32px;
+                        flex: 1;
+                        max-width: 160px;
+                    }
+                }
+            }
+        }
+
+        .profile-info {
+            padding: 20px 16px;
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .profile-stats {
+                padding-top: 12px;
+                
+                .stat-item {
+                    .ant-typography:first-child {
+                        font-size: 18px;
+                    }
+
+                    .ant-typography:last-child {
+                        font-size: 11px;
+                    }
+                }
+
+                .ant-divider {
+                    height: 24px !important;
+                    margin: 0 12px !important;
+                }
+            }
+        }
+
+        .profile-content {
+            padding: 12px 8px;
+
+            .ant-tabs {
+                border-radius: 0;
+            }
+
+            .ant-tabs-nav {
+                padding: 0 8px;
+
+                .ant-tabs-tab {
+                    margin: 0 8px;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}

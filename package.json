@@ -1,0 +1,37 @@
+{
+  "name": "wag-social-network-testing",
+  "version": "1.0.0",
+  "description": "WAG Social Network Testing Project - Kiểm thử và Đảm bảo Chất lượng Phần mềm",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"cd backend && npm start\" \"cd frontend && npm run dev\"",
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "test": "cd backend && npm test",
+    "test:coverage": "cd backend && npm run test:coverage",
+    "build": "cd frontend && npm run build",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run dev",
+    "setup": "npm run install-all && echo 'Please create MySQL database: project_nodejs' && echo 'Then run: npm run migrate'",
+    "migrate": "cd backend && npx sequelize-cli db:migrate",
+    "seed": "cd backend && npx sequelize-cli db:seed:all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cuthanhcam/WAG-Social-Network-Testing.git"
+  },
+  "keywords": [
+    "social-network",
+    "testing",
+    "quality-assurance",
+    "react",
+    "nodejs",
+    "mysql",
+    "WAG",
+    "kiểm-thử"
+  ],
+  "author": "WAG Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

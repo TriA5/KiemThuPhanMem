@@ -1,0 +1,205 @@
+// Import Login styles as base
+@import '../Login/Login.scss';
+
+// Register page specific styles (reverse layout with different color)
+.auth-container.register {
+    background: #0a0e27;
+
+    &::after {
+        background: linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.5) 50%, transparent 100%);
+    }
+
+    .auth-left {
+        order: 2;
+
+        .brand-logo .logo-circle {
+            &::before {
+                background: linear-gradient(45deg, #8b5cf6, #a78bfa, #c4b5fd, #8b5cf6);
+            }
+
+            .logo-inner {
+                box-shadow: 
+                    inset 0 0 20px rgba(139, 92, 246, 0.3),
+                    0 0 40px rgba(139, 92, 246, 0.2);
+
+                .logo-text {
+                    background: linear-gradient(135deg, #a78bfa 0%, #ffffff 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+            }
+        }
+
+        .brand-title {
+            background: linear-gradient(135deg, #a78bfa 0%, #ffffff 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-subtitle {
+            color: #c4b5fd;
+        }
+
+        .features .feature-item {
+            background: rgba(139, 92, 246, 0.05);
+            border-color: rgba(139, 92, 246, 0.2);
+
+            &::before {
+                background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+            }
+
+            &:hover {
+                background: rgba(139, 92, 246, 0.1);
+                border-color: rgba(139, 92, 246, 0.5);
+                box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            }
+        }
+
+        .circuit-decoration {
+            .circuit-line {
+                background: #a78bfa;
+
+                &.line-1 {
+                    animation: lineGlowPurple 2s ease-in-out infinite;
+                }
+
+                &.line-2 {
+                    animation: lineGlowPurple 2s ease-in-out infinite 0.5s;
+                }
+            }
+
+            .circuit-node {
+                background: #a78bfa;
+                box-shadow: 0 0 10px #a78bfa;
+
+                &.node-1 {
+                    animation: nodePulsePurple 1.5s ease-in-out infinite;
+                }
+
+                &.node-2 {
+                    animation: nodePulsePurple 1.5s ease-in-out infinite 0.3s;
+                }
+            }
+        }
+    }
+
+    .auth-right {
+        order: 1;
+        border-left: none;
+        border-right: 1px solid rgba(139, 92, 246, 0.2);
+
+        &::before {
+            left: auto;
+            right: 0;
+            background: linear-gradient(180deg, transparent, #a78bfa, transparent);
+        }
+
+        .form-header {
+            h2 {
+                background: linear-gradient(135deg, #a78bfa 0%, #ffffff 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            p {
+                color: #c4b5fd;
+            }
+        }
+
+        .modern-form {
+            .modern-input {
+                border-color: rgba(139, 92, 246, 0.3);
+                background: rgba(139, 92, 246, 0.05);
+
+                &:hover {
+                    border-color: rgba(139, 92, 246, 0.5);
+                    background: rgba(139, 92, 246, 0.08);
+                }
+
+                &:focus, &.ant-input-affix-wrapper-focused {
+                    border-color: #a78bfa;
+                    background: rgba(139, 92, 246, 0.1);
+                    box-shadow: 
+                        0 0 0 3px rgba(139, 92, 246, 0.1),
+                        0 0 20px rgba(139, 92, 246, 0.3);
+                }
+
+                .input-icon {
+                    color: #a78bfa;
+                }
+
+                input::placeholder {
+                    color: rgba(196, 181, 253, 0.5);
+                }
+            }
+
+            .submit-btn {
+                background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+
+                &:hover {
+                    box-shadow: 
+                        0 12px 24px rgba(139, 92, 246, 0.4),
+                        0 0 40px rgba(139, 92, 246, 0.3);
+                }
+            }
+        }
+
+        .form-footer {
+            color: #c4b5fd;
+
+            .link-btn {
+                color: #a78bfa;
+                text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+
+                &:hover {
+                    text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+                }
+            }
+        }
+    }
+
+    @keyframes lineGlowPurple {
+        0%, 100% {
+            box-shadow: 0 0 5px #a78bfa;
+        }
+        50% {
+            box-shadow: 0 0 20px #a78bfa, 0 0 30px #a78bfa;
+        }
+    }
+
+    @keyframes nodePulsePurple {
+        0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 0 10px #a78bfa;
+        }
+        50% {
+            transform: scale(1.5);
+            box-shadow: 0 0 25px #a78bfa, 0 0 40px #a78bfa;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .auth-left {
+            order: 1;
+        }
+
+        .auth-right {
+            order: 2;
+            border-right: none;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+
+            &::before {
+                width: 100%;
+                height: 2px;
+                top: 0;
+                left: 0;
+                right: auto;
+                background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+                animation: borderFlowHorizontal 3s linear infinite;
+            }
+        }
+    }
+}

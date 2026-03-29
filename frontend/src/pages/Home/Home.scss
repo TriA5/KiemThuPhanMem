@@ -1,0 +1,113 @@
+/* ===== HOME PAGE STYLES ===== */
+.wrap-home {
+    background-color: #ffffff;
+    padding: 0;
+    border-radius: 0;
+    max-width: 600px;
+    width: 100%;
+    border-left: 1px solid #e1e8ed;
+    border-right: 1px solid #e1e8ed;
+    min-height: 100vh;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== POST STYLES ===== */
+.post-card {
+    border-bottom: 1px solid #e1e8ed;
+    padding: 16px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        background: rgba(0, 0, 0, 0.02);
+    }
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .post-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e1e8ed;
+    }
+
+    .post-user-info {
+        flex: 1;
+
+        .post-username {
+            font-size: 15px;
+            font-weight: 700;
+            color: #14171a;
+            margin: 0;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .post-time {
+            font-size: 13px;
+            color: #657786;
+        }
+    }
+}
+
+.post-content {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #14171a;
+}
+
+.post-image {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    object-fit: cover;
+    max-height: 400px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 40px;
+    padding-top: 8px;
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #657786;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 13px;
+
+        &:hover {
+            color: #1da1f2;
+            transform: scale(1.1);
+        }
+
+        .anticon {
+            font-size: 18px;
+        }
+    }
+}
