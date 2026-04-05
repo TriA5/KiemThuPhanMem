@@ -499,13 +499,9 @@ class UserService {
     getChatRoom = (user_1, user_2) => {
         return new Promise(async (resolve, reject) => {
             try {
-                const existingRoom = await db.ChatRoom.findOne({
-                    where: {
-                        [Op.or]: [
-                            { user_1: user_1, user_2: user_2 },
-                            { user_1: user_2, user_2: user_1 }
-                        ]
-                    },
+                // First, try find room with swapped order (user_2 - user_1)
+                let existingRoom = await db.ChatRoom.findOne({
+                    where: { user_1: user_2, user_2: user_1 },
                     attributes: ["id"],
                     include: [
                         {
@@ -514,11 +510,23 @@ class UserService {
                         },
                     ],
                 });
-                if (existingRoom) {
-                    return resolve({
-                        errCode: 0,
-                        data: existingRoom,
+
+                // If not found, try the other order (user_1 - user_2)
+                if (!existingRoom) {
+                    existingRoom = await db.ChatRoom.findOne({
+                        where: { user_1: user_1, user_2: user_2 },
+                        attributes: ["id"],
+                        include: [
+                            {
+                                model: db.Message,
+                                as: "message",
+                            },
+                        ],
                     });
+                }
+
+                if (existingRoom) {
+                    return resolve({ errCode: 0, data: existingRoom });
                 }
 
                 const newRoom = await db.ChatRoom.create({
@@ -556,7 +564,6 @@ class UserService {
                         content: newMessage.content,
                         image: newMessage.image,
                         createdAt: newMessage.createdAt,
-                        updatedAt: newMessage.updatedAt,
                     },
                 });
             } catch (error) {

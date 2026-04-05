@@ -71,7 +71,7 @@ describe("UserService", () => {
                     {
                         id: 1,
                         fullName: "John Doe",
-                        avatar: "avatar1.png",
+                        avatar: "avatar2.png",
                         friends: [2, 3],
                     },
                 ],
@@ -266,7 +266,7 @@ describe("UserService", () => {
 
         test("✅ Đăng nhập thành công", async () => {
             db.User.findOne = jest.fn().mockResolvedValue(mockUserWithPassword);
-            bcrypt.compareSync = jest.fn().mockReturnValue(false);
+            bcrypt.compareSync = jest.fn().mockReturnValue(true);
 
             const result = await UserService.loginAccount("testuser", "123456");
 
